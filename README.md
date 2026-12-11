@@ -146,4 +146,4 @@ MVVM Dialogs has earned enough reputation to be listed on [Awesome .NET!](https:
 
 Thank you [JetBrains](https://www.jetbrains.com/) for your important initiative to support the open source community with free licenses to your products.
 
-![JetBrains](./doc/resources/jetbrains.png)
+![JetBrains](https://raw.githubusercontent.com/FantasticFiasco/mvvm-dialogs/master/doc/resources/jetbrains.png)
