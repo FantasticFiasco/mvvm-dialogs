@@ -35,7 +35,17 @@ public class NamingConventionDialogTypeLocator : IDialogTypeLocator
 
         string dialogName = GetDialogName(viewModelType);
 
-        dialogType = GetAssemblyFromType(viewModelType).GetType(dialogName);
+        var assembly = GetAssemblyFromType(viewModelType);
+        dialogType = assembly.GetType(dialogName);
+
+        const string viewModelsNamespace = "ViewModels.";
+        // Preserve same-namespace matches before trying a root ViewModels-to-Views mapping.
+        if (dialogType == null && dialogName.StartsWith(viewModelsNamespace, StringComparison.Ordinal))
+        {
+            dialogName = "Views." + dialogName.Substring(viewModelsNamespace.Length);
+            dialogType = assembly.GetType(dialogName);
+        }
+
         if (dialogType == null) throw new TypeLoadException(AppendInfoAboutDialogTypeLocators($"Dialog with name '{dialogName}' is missing."));
 
         Cache.Add(viewModelType, dialogType);

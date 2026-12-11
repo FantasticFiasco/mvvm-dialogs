@@ -30,6 +30,13 @@ public class NamingConventionDialogTypeLocatorTest
 
         assemblyBuilder.CreateType("TestAssembly.UnconventionalNamespace.DialogViewModel", typeof(ViewModelBase));
 
+        assemblyBuilder.CreateType("ViewModels.RootDialogViewModel", typeof(ViewModelBase));
+        assemblyBuilder.CreateType("Views.RootDialog");
+
+        assemblyBuilder.CreateType("ViewModels.SameNamespaceDialogViewModel", typeof(ViewModelBase));
+        assemblyBuilder.CreateType("ViewModels.SameNamespaceDialog");
+        assemblyBuilder.CreateType("Views.SameNamespaceDialog");
+
         // Create assembly
         testAssembly = assemblyBuilder.Build();
     }
@@ -39,6 +46,8 @@ public class NamingConventionDialogTypeLocatorTest
     [InlineData("TestAssembly.ViewModels.DialogViewModel", "TestAssembly.Views.Dialog")]
     [InlineData("TestAssembly.ViewModels.Module.DialogViewModel", "TestAssembly.Views.Module.Dialog")]
     [InlineData("TestAssembly.Module.ViewModels.DialogViewModel", "TestAssembly.Module.Views.Dialog")]
+    [InlineData("ViewModels.RootDialogViewModel", "Views.RootDialog")]
+    [InlineData("ViewModels.SameNamespaceDialogViewModel", "ViewModels.SameNamespaceDialog")]
     public void LocateDialogTypeSuccessful(string viewModelFullName, string viewFullName)
     {
         // Arrange
