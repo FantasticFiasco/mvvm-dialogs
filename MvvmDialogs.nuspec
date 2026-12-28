@@ -9,6 +9,7 @@
     <license type="expression">Apache-2.0</license>
     <projectUrl>https://github.com/FantasticFiasco/mvvm-dialogs</projectUrl>
     <icon>images\icon_64x64.png</icon>
+    <readme>README.md</readme>
     <copyright>Copyright © 2009-2026 MVVM Dialogs contributors</copyright>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>Framework simplifying the concept of opening dialogs from a view model when using MVVM in WPF.</description>
@@ -29,6 +30,8 @@
     <file src="src\bin\Release\net6.0-windows\MvvmDialogs.dll" target="lib\net6.0-windows7.0\MvvmDialogs.dll" />
     <file src="src\bin\Release\net6.0-windows\MvvmDialogs.xml" target="lib\net6.0-windows7.0\MvvmDialogs.xml" />
     <file src="src\bin\Release\net6.0-windows\MvvmDialogs.pdb" target="lib\net6.0-windows7.0\MvvmDialogs.pdb" />
+
+    <file src="README.md" target="" />
 
     <!-- Icon -->
     <file src="build\icon_64x64.png" target="images\" />
